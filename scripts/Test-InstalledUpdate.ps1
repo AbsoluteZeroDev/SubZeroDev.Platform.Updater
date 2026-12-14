@@ -191,18 +191,18 @@ function Test-InstalledUpdate([string]$Kind, [string]$Installer, [string]$Signin
 
 try {
     $env:UPDATER_PACKAGE_SIGNING_KEY = $signer.ExportPkcs8PrivateKeyPem()
+    $publicKey = $signer.ExportSubjectPublicKeyInfoPem()
     $packArguments = @{}
     if ($NuGetConfig) { $packArguments.NuGetConfig = $NuGetConfig }
     foreach ($version in @('1.0.0', '1.0.1')) {
         $destination = if ($version -eq '1.0.0') { $baseline } else { $update }
-        & "$PSScriptRoot/Pack-Application.ps1" -Project tests/UpdaterProbe/UpdaterProbe.csproj -AppId $appId -MainExe UpdaterProbe.exe -Version $version -ReleaseNotes README.md -OutputDirectory $destination @packArguments
+        & "$PSScriptRoot/New-ProbeRelease.ps1" -AppId $appId -Version $version -OutputDirectory $destination -PublicKey $publicKey @packArguments
         if (-not (Get-ChildItem (Join-Path $destination 'assets') -Filter '*-full.nupkg.sig')) { throw "Release $version was not signed." }
     }
     # Packaging is complete. Do not let verbose installer processes inherit the ephemeral
     # private signing key now that their logs are retained as CI evidence.
     $env:UPDATER_PACKAGE_SIGNING_KEY = $null
     $assets = Join-Path $baseline 'assets'
-    $publicKey = $signer.ExportSubjectPublicKeyInfoPem()
     Test-InstalledUpdate 'Setup' (Get-ChildItem $assets -Filter '*-Setup.exe').FullName $publicKey
     Test-InstalledUpdate 'MSI' (Get-ChildItem $assets -Filter '*.msi').FullName $publicKey
     # Independent fresh install: retain the ordinary B -> uninstall path above.

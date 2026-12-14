@@ -20,8 +20,8 @@ Public probe: https://github.com/The-Running-Dev/SubZeroDev.UpdaterProbe.Release
 
 ## Reproduction
 
-Run `scripts/Test-Package.ps1`. Pack probe A with `scripts/Pack-Application.ps1`, AppId
-`SubZeroDev.UpdaterProbe`, MainExe `UpdaterProbe.exe`, version `1.0.0`, output `artifacts/probe`.
+Run `scripts/Test-Package.ps1`. Pack probe A with `scripts/New-ProbeRelease.ps1 -AppId SubZeroDev.UpdaterProbe -Version 1.0.0
+-OutputDirectory artifacts/probe`; it packs `UpdaterProbe.exe` with SubZeroDev.Automation's `New-ReleasePackage.ps1`.
 Run `scripts/Test-PortableUpdate.ps1` and `scripts/Test-InstalledUpdate.ps1`. Use fresh output directories on each run.
 
 For Setup, run its generated installer with `--silent --installto <writable-path>`; for MSI use

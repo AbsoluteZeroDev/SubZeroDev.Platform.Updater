@@ -12,7 +12,7 @@ First release: UI-independent Windows x64 updates for .NET 10 on Velopack 1.2.16
 - 403/429 are reported as `RateLimited`; a `Retry-After` (or exhausted rate-limit window) pauses automatic checks for up to an hour, while manual checks always run.
 - Users only see fixed messages. Exception text, which can carry local paths, goes to diagnostics only. A missing or private repository (404 on the release listing) is reported as `RepositoryNotFound`.
 - At most four offered candidates stay installable; `.git`-suffixed repository URLs are rejected.
-- Pipeline: `Pack-Application.ps1`, `Publish-Release.ps1` (release title is the tag), `New-SigningKey.ps1`, `Test-Package.ps1`, `Test-PortableUpdate.ps1`. Signing secrets are read from the environment, not passed on the command line, and workflow actions are pinned to commit SHAs.
+- Pipeline: `New-SigningKey.ps1`, `Test-Package.ps1`, `Test-PortableUpdate.ps1`. Applications package and publish with the shared `New-ReleasePackage.ps1` and `Publish-Release.ps1` (release title is the tag) in SubZeroDev.Automation, which the packaged update tests also use. Signing secrets are read from the environment, not passed on the command line, and workflow actions are pinned to commit SHAs.
 - MIT license. NuGet publication uses trusted publishing (OIDC, no stored API key).
 - Source is organised as the spec lays out: `Abstractions/`, `GitHub/`, `Velopack/`, `Persistence/`.
 - Samples: `WpfTrayHost` (tray icon, no main window) and `WinUIHost`.

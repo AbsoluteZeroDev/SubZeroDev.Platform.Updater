@@ -87,7 +87,7 @@ try {
     foreach ($name in @('ProbeEvidence.ps1', 'Test-Distribution.ps1')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot "../../scripts/$name") -Destination "$fixture/scripts/$name"
     }
-    foreach ($name in @('Test-Package.ps1', 'Pack-Application.ps1', 'Test-PortableUpdate.ps1')) {
+    foreach ($name in @('Test-Package.ps1', 'New-ProbeRelease.ps1', 'Test-PortableUpdate.ps1')) {
         Set-Content -LiteralPath "$fixture/scripts/$name" -Value '# mocked packaging boundary'
     }
     foreach ($name in @('Test-ProbeEvidence.ps1', 'Test-MsiRepairEvidence.ps1')) {

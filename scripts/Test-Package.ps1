@@ -2,7 +2,6 @@
 param([switch]$NoTest)
 $ErrorActionPreference = 'Stop'
 & "$PSScriptRoot/Test-ReleaseTag.ps1"
-& "$PSScriptRoot/Test-PublishingGuards.ps1"
 if (-not $NoTest) {
     dotnet test SubZeroDev.Platform.Updater.slnx -c Release
     if ($LASTEXITCODE) { throw 'Library tests failed.' }
