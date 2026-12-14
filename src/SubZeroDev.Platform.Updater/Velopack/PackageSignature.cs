@@ -15,7 +15,8 @@ internal static class PackageSignature
     /// <summary>The release asset next to each full package that holds its base64 signature.</summary>
     internal const string Extension = ".sig";
 
-    // scripts/PackageSignature.ps1 builds the same message; change both together.
+    // SubZeroDev.Automation's internal/PackageSignature.ps1 signs the same message when it packages a release;
+    // change both together. The packaged update tests (scripts/Test-PortableUpdate.ps1) sign with it and verify here.
     internal static byte[] Message(string appId, VelopackAsset asset) => Encoding.UTF8.GetBytes(
         $"SubZeroDev.Platform.Updater package signature v1\n{appId}\n{asset.Version}\n{asset.FileName}\n{asset.SHA256?.ToUpperInvariant()}\n{asset.Size}\n");
 

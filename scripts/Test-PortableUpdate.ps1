@@ -22,7 +22,7 @@ try {
     $env:UPDATER_PACKAGE_SIGNING_KEY = $signer.ExportPkcs8PrivateKeyPem()
     foreach ($version in @('1.0.1', '1.0.2')) {
         $next = Join-Path $root $version
-        & "$PSScriptRoot/Pack-Application.ps1" -Project tests/UpdaterProbe/UpdaterProbe.csproj -AppId SubZeroDev.UpdaterProbe -MainExe UpdaterProbe.exe -Version $version -ReleaseNotes README.md -OutputDirectory $next @packArguments
+        & "$PSScriptRoot/New-ProbeRelease.ps1" -AppId SubZeroDev.UpdaterProbe -Version $version -OutputDirectory $next -PublicKey $publicKey @packArguments
         if (-not (Get-ChildItem (Join-Path $next 'assets') -Filter '*-full.nupkg.sig')) { throw "Release $version was not signed." }
         $control = @{ AppId = 'SubZeroDev.UpdaterProbe'; Repository = 'https://github.com/The-Running-Dev/SubZeroDev.UpdaterProbe.Releases'; Data = $data; Target = $version; Feed = (Join-Path $next 'assets'); SigningKey = $publicKey }
         $env:UPDATER_PROBE_CONTROL = Join-Path $data 'control.json'

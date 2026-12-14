@@ -7,7 +7,7 @@ $PSNativeCommandUseErrorActionPreference = $false
 & "$PSScriptRoot/../tests/UpdaterProbe/Test-MsiRepairEvidence.ps1"
 Invoke-WithProbeEvidence -Probe {
     & "$PSScriptRoot/Test-Package.ps1" -NoTest
-    & "$PSScriptRoot/Pack-Application.ps1" -Project tests/UpdaterProbe/UpdaterProbe.csproj -AppId SubZeroDev.UpdaterProbe -MainExe UpdaterProbe.exe -Version 1.0.0 -ReleaseNotes README.md -OutputDirectory artifacts/probe -NuGetConfig artifacts/consumer.nuget.config
+    & "$PSScriptRoot/New-ProbeRelease.ps1" -AppId SubZeroDev.UpdaterProbe -Version 1.0.0 -OutputDirectory artifacts/probe -NuGetConfig artifacts/consumer.nuget.config
     & "$PSScriptRoot/Test-PortableUpdate.ps1" -NuGetConfig artifacts/consumer.nuget.config
     try {
         & "$PSScriptRoot/Test-InstalledUpdate.ps1" -NuGetConfig artifacts/consumer.nuget.config

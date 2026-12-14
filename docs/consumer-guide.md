@@ -73,7 +73,7 @@ The preferences file is forward compatible: unknown fields and a newer `schemaVe
 
 1. `scripts/New-SigningKey.ps1 -PrivateKeyPath <outside the repository>` creates an ECDSA P-256 key and prints the public key.
 2. Embed the public key as `UpdaterOptions.PackageSigningKey`: `PUBLIC KEY` PEM or base64 SubjectPublicKeyInfo. Private keys and mixed key bundles are rejected, including by the publication script's public-key verification path.
-3. Set `UPDATER_PACKAGE_SIGNING_KEY` to the private PEM when running `Pack-Application.ps1`; it writes `<package>.sig`.
+3. Set `UPDATER_PACKAGE_SIGNING_KEY` to the private PEM when running [SubZeroDev.Automation](https://github.com/The-Running-Dev/SubZeroDev.Automation)'s `New-ReleasePackage.ps1`; it writes `<package>.sig`.
 
 Keep the private key apart from the token that writes releases. Rotation steps are in [release-guide.md](release-guide.md).
 
@@ -84,7 +84,7 @@ Keep the private key apart from the token that writes releases. Rotation steps a
 - The release title is the tag. Drafts and releases without a feed are ignored.
 - Clients inspect up to 500 release entries per stream (five pages of 100), then check whether the listing is exhausted. They use the newest valid release found. If more entries remain, a check returns `ReleaseSearchIncomplete` instead of `UpToDate` or an update candidate.
 
-`scripts/Pack-Application.ps1` and `scripts/Publish-Release.ps1` implement this; see [release-guide.md](release-guide.md).
+`New-ReleasePackage.ps1` and `Publish-Release.ps1` in [SubZeroDev.Automation](https://github.com/The-Running-Dev/SubZeroDev.Automation) implement this; see [release-guide.md](release-guide.md).
 
 ## Network behavior
 

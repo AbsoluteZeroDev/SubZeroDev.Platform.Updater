@@ -3,5 +3,7 @@
 .vs/
 artifacts/
 .work/
+# SubZeroDev.Automation, fetched by scripts/New-ProbeRelease.ps1
+/automation/
 TestResults/
 *.user
